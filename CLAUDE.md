@@ -10,17 +10,17 @@ OpenPrawn is an Elixir/OTP rewrite of [OpenClaw](https://github.com/openclaw/ope
 
 | Phase | Description | Status |
 |-------|-------------|--------|
-| **Phase 1** | Project Scaffold & Core OTP Skeleton | **← CURRENT** |
-| Phase 2 | LLM Provider Layer (Multi-Provider) | Not started |
-| Phase 3 | Skill System (OpenClaw Compatible) | Not started |
-| Phase 4 | Session & Agent Runtime | Not started |
-| Phase 5a | WebChat Adapter (LiveView) | Not started |
-| Phase 5b | LINE + Telegram Adapters | Not started |
-| Phase 5c | Slack + Discord Adapters | Not started |
-| Phase 5d | WhatsApp + Remaining Adapters | Not started |
-| Phase 6 | Device Nodes | Not started |
-| Phase 7 | CLI | Not started |
-| Phase 8 | Security & Pairing | Not started |
+| Phase 1 | Project Scaffold & Core OTP Skeleton | Done |
+| Phase 2 | LLM Provider Layer (Multi-Provider) | Done |
+| Phase 3 | Skill System (OpenClaw Compatible) | Done |
+| Phase 4 | Session & Agent Runtime | Done |
+| Phase 5a | WebChat Adapter (LiveView) | Done |
+| Phase 5b | LINE + Telegram Adapters | Done |
+| Phase 5c | Slack + Discord Adapters | Done |
+| Phase 5d | WhatsApp + Remaining Adapters | Done |
+| Phase 6 | Device Nodes | Done |
+| Phase 7 | CLI | Done |
+| Phase 8 | Security & Pairing | Done |
 
 > **Update this table** as each phase completes. Move the `← CURRENT` marker to the active phase.
 
