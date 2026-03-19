@@ -36,6 +36,9 @@ defmodule OpenPrawn.Application do
       # Task supervisor for isolated tool execution
       {Task.Supervisor, name: OpenPrawn.TaskSupervisor},
 
+      # Security — pairing for unknown DM senders
+      {OpenPrawn.Security.Pairing, []},
+
       # Start to serve requests, typically the last entry
       OpenPrawnWeb.Endpoint
     ]
