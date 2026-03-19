@@ -21,10 +21,12 @@ defmodule OpenPrawnWeb.Router do
     live "/chat", ChatLive
   end
 
-  # Other scopes may use custom stacks.
-  # scope "/api", OpenPrawnWeb do
-  #   pipe_through :api
-  # end
+  scope "/webhook", OpenPrawnWeb do
+    pipe_through :api
+
+    post "/line", WebhookController, :line
+    post "/telegram", WebhookController, :telegram
+  end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:open_prawn, :dev_routes) do
