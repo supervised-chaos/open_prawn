@@ -28,6 +28,8 @@ defmodule OpenPrawnWeb.Router do
     post "/telegram", WebhookController, :telegram
     post "/slack", WebhookController, :slack
     post "/discord", WebhookController, :discord
+    post "/whatsapp", WebhookController, :whatsapp
+    get "/whatsapp", WebhookController, :whatsapp_verify
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development

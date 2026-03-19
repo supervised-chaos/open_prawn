@@ -60,6 +60,27 @@ defmodule OpenPrawnWeb.WebhookController do
     end
   end
 
+  @doc "WhatsApp webhook verification."
+  def whatsapp_verify(conn, %{"hub.mode" => "subscribe", "hub.challenge" => challenge}) do
+    text(conn, challenge)
+  end
+
+  def whatsapp_verify(conn, _params) do
+    send_resp(conn, 400, "Bad request")
+  end
+
+  @doc "WhatsApp webhook endpoint."
+  def whatsapp(conn, params) do
+    case OpenPrawn.Adapter.WhatsApp.handle_incoming(params) do
+      {:ok, msg} ->
+        spawn(fn -> process_message(:whatsapp, msg) end)
+        json(conn, %{status: "ok"})
+
+      :ignore ->
+        json(conn, %{status: "ignored"})
+    end
+  end
+
   defp process_message(adapter, msg) do
     user_id = "#{adapter}_#{msg.from}"
 
@@ -86,6 +107,9 @@ defmodule OpenPrawnWeb.WebhookController do
 
           :discord ->
             OpenPrawn.Adapter.Discord.send_message(nil, msg.channel, reply_msg)
+
+          :whatsapp ->
+            OpenPrawn.Adapter.WhatsApp.send_message(nil, msg.channel, reply_msg)
         end
 
       {:error, reason} ->
