@@ -26,6 +26,8 @@ defmodule OpenPrawnWeb.Router do
 
     post "/line", WebhookController, :line
     post "/telegram", WebhookController, :telegram
+    post "/slack", WebhookController, :slack
+    post "/discord", WebhookController, :discord
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
