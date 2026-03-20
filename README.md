@@ -16,15 +16,23 @@ Visit [localhost:4000/chat](http://localhost:4000/chat) to open the WebChat UI.
 
 ## Configuration
 
-Set an LLM API key via environment variable:
+Generate the default config file:
 
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...
-# or
-export OPENAI_API_KEY=sk-...
+mix prawn init
 ```
 
-Or create `~/.open_prawn/open_prawn.json`:
+This creates `~/.open_prawn/open_prawn.json` and `~/.open_prawn/skills/`. Open the config file and fill in your API keys:
+
+```bash
+# macOS
+open ~/.open_prawn/open_prawn.json
+
+# or with any editor
+$EDITOR ~/.open_prawn/open_prawn.json
+```
+
+The config includes sections for LLM providers, chat adapters, and skills. At minimum, set one provider API key:
 
 ```json
 {
@@ -39,6 +47,16 @@ Or create `~/.open_prawn/open_prawn.json`:
   }
 }
 ```
+
+You can also set API keys via environment variables instead:
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...
+# or
+export OPENAI_API_KEY=sk-...
+```
+
+Environment variables take precedence over the config file.
 
 ## CLI
 
