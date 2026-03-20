@@ -61,7 +61,8 @@ defmodule OpenPrawn.LLM.OpenAI do
       url: "/chat/completions",
       headers: [
         {"authorization", "Bearer #{api_key}"}
-      ]
+      ],
+      receive_timeout: 300_000
     )
   end
 

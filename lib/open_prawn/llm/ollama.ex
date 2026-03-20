@@ -57,7 +57,12 @@ defmodule OpenPrawn.LLM.Ollama do
   # Private
 
   defp req do
-    Req.new(base_url: base_url(), url: "/api/chat")
+    Req.new(
+      base_url: base_url(),
+      url: "/api/chat",
+      connect_options: [timeout: 30_000],
+      receive_timeout: 300_000
+    )
   end
 
   defp base_url do
@@ -156,7 +161,7 @@ defmodule OpenPrawn.LLM.Ollama do
       {ref, :done} when ref == resp.body.ref ->
         {:halt, state}
     after
-      30_000 ->
+      300_000 ->
         {[%StreamEvent{type: :error, delta: "Stream timeout"}], state}
     end
   end

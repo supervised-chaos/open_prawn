@@ -69,7 +69,8 @@ defmodule OpenPrawn.LLM.Anthropic do
       headers: [
         {"x-api-key", api_key},
         {"anthropic-version", @api_version}
-      ]
+      ],
+      receive_timeout: 300_000
     )
   end
 

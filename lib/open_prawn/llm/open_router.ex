@@ -68,7 +68,8 @@ defmodule OpenPrawn.LLM.OpenRouter do
       headers: [
         {"authorization", "Bearer #{api_key}"},
         {"x-title", "OpenPrawn"}
-      ]
+      ],
+      receive_timeout: 300_000
     )
   end
 
