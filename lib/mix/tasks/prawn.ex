@@ -15,6 +15,7 @@ defmodule Mix.Tasks.Prawn do
 
       mix prawn msg <channel> <text>   # Send a message to a channel
       mix prawn config                 # Show current config
+      mix prawn init                   # Create ~/.open_prawn/open_prawn.json
   """
 
   use Mix.Task
@@ -30,6 +31,7 @@ defmodule Mix.Tasks.Prawn do
       ["skill" | rest] -> handle_skill(rest)
       ["msg" | rest] -> handle_msg(rest)
       ["config" | _] -> show_config()
+      ["init" | _] -> init_config()
       _ -> print_help()
     end
   end
@@ -172,6 +174,66 @@ defmodule Mix.Tasks.Prawn do
     else
       Mix.shell().info(Jason.encode!(config, pretty: true))
     end
+  end
+
+  @config_dir Path.expand("~/.open_prawn")
+  @config_file Path.join(@config_dir, "open_prawn.json")
+  @skills_dir Path.join(@config_dir, "skills")
+
+  defp init_config do
+    if File.exists?(@config_file) do
+      Mix.shell().info("Config already exists at #{@config_file}")
+
+      if Mix.shell().yes?("Overwrite?") do
+        write_default_config()
+      else
+        Mix.shell().info("Aborted.")
+      end
+    else
+      write_default_config()
+    end
+  end
+
+  defp write_default_config do
+    File.mkdir_p!(@config_dir)
+    File.mkdir_p!(@skills_dir)
+
+    default = %{
+      llm: %{
+        defaultProvider: "anthropic"
+      },
+      providers: %{
+        anthropic: %{apiKey: ""},
+        openai: %{apiKey: ""},
+        ollama: %{baseUrl: "http://localhost:11434"},
+        openrouter: %{apiKey: ""}
+      },
+      skills: %{
+        load: %{extraDirs: []},
+        entries: %{}
+      },
+      adapters: %{
+        line: %{channelAccessToken: "", channelSecret: ""},
+        telegram: %{botToken: "", mode: "webhook"},
+        slack: %{botToken: "", appToken: ""},
+        discord: %{botToken: "", applicationId: ""},
+        whatsapp: %{accessToken: "", phoneNumberId: ""},
+        signal: %{account: ""},
+        matrix: %{homeserver: "", accessToken: "", userId: ""},
+        irc: %{server: "irc.libera.chat", port: 6667, nick: "open_prawn", channels: []}
+      }
+    }
+
+    json = Jason.encode!(default, pretty: true)
+    File.write!(@config_file, json)
+
+    Mix.shell().info("""
+    Created #{@config_file}
+    Created #{@skills_dir}/
+
+    Edit the config to add your API keys, then run:
+      mix prawn start
+    """)
   end
 
   defp print_help do
