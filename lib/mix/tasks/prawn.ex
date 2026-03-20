@@ -1,20 +1,20 @@
-defmodule Mix.Tasks.OpenPrawn do
+defmodule Mix.Tasks.Prawn do
   @moduledoc """
   OpenPrawn CLI entry point.
 
   ## Usage
 
-      mix open_prawn start          # Start the gateway server
-      mix open_prawn stop           # Stop the gateway server
-      mix open_prawn status         # Show gateway status
+      mix prawn start          # Start the gateway server
+      mix prawn stop           # Stop the gateway server
+      mix prawn status         # Show gateway status
 
-      mix open_prawn skill list     # List installed skills
-      mix open_prawn skill install <slug>   # Install a skill from ClawHub
-      mix open_prawn skill update --all     # Update all managed skills
-      mix open_prawn skill search <query>   # Search ClawHub for skills
+      mix prawn skill list     # List installed skills
+      mix prawn skill install <slug>   # Install a skill from ClawHub
+      mix prawn skill update --all     # Update all managed skills
+      mix prawn skill search <query>   # Search ClawHub for skills
 
-      mix open_prawn msg <channel> <text>   # Send a message to a channel
-      mix open_prawn config                 # Show current config
+      mix prawn msg <channel> <text>   # Send a message to a channel
+      mix prawn config                 # Show current config
   """
 
   use Mix.Task
@@ -133,10 +133,10 @@ defmodule Mix.Tasks.OpenPrawn do
   defp handle_skill(_) do
     Mix.shell().info("""
     Usage:
-      mix open_prawn skill list
-      mix open_prawn skill install <slug>
-      mix open_prawn skill update --all
-      mix open_prawn skill search <query>
+      mix prawn skill list
+      mix prawn skill install <slug>
+      mix prawn skill update --all
+      mix prawn skill search <query>
     """)
   end
 
@@ -160,7 +160,7 @@ defmodule Mix.Tasks.OpenPrawn do
   end
 
   defp handle_msg(_) do
-    Mix.shell().info("Usage: mix open_prawn msg <channel> <text>")
+    Mix.shell().info("Usage: mix prawn msg <channel> <text>")
   end
 
   defp show_config do

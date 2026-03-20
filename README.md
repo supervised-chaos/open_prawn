@@ -43,15 +43,15 @@ Or create `~/.open_prawn/open_prawn.json`:
 ## CLI
 
 ```bash
-mix open_prawn start              # Start the gateway
-mix open_prawn status             # Show active sessions, nodes, skills
-mix open_prawn config             # Print current config
-mix open_prawn msg webchat "hi"   # Send a message via CLI
+mix prawn start              # Start the gateway
+mix prawn status             # Show active sessions, nodes, skills
+mix prawn config             # Print current config
+mix prawn msg webchat "hi"   # Send a message via CLI
 
-mix open_prawn skill list         # List loaded skills
-mix open_prawn skill install <slug>
-mix open_prawn skill search <query>
-mix open_prawn skill update --all
+mix prawn skill list         # List loaded skills
+mix prawn skill install <slug>
+mix prawn skill search <query>
+mix prawn skill update --all
 ```
 
 ## Chat Adapters
@@ -93,7 +93,7 @@ Drop a `SKILL.md` file (YAML frontmatter + markdown body) into any of these dire
 2. `~/.open_prawn/skills/` — managed/global
 3. `priv/skills/` — bundled with the app
 
-Or install from ClawHub: `mix open_prawn skill install <slug>`
+Or install from ClawHub: `mix prawn skill install <slug>`
 
 Skills are loaded on boot and their instructions are injected into the system prompt automatically.
 

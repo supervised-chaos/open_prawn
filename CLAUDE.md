@@ -34,8 +34,8 @@ mix test --failed      # Re-run previously failed tests
 mix precommit          # Pre-commit checks (compile, format, deps, tests)
 mix format             # Format code
 mix ecto.reset         # Reset database
-mix open_prawn status  # Gateway status
-mix open_prawn skill list  # List loaded skills
+mix prawn status  # Gateway status
+mix prawn skill list  # List loaded skills
 ```
 
 ## Architecture
