@@ -200,7 +200,8 @@ defmodule Mix.Tasks.Prawn do
 
     default = %{
       llm: %{
-        defaultProvider: "anthropic"
+        defaultProvider: "anthropic",
+        defaultModel: "claude-sonnet-4-20250514"
       },
       providers: %{
         anthropic: %{apiKey: ""},

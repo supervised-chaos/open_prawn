@@ -51,6 +51,19 @@ defmodule OpenPrawn.LLM.Router do
 
   defp resolve_provider(opts) do
     {provider_name, opts} = Keyword.pop(opts, :provider)
+
+    # Inject default model from config when none specified
+    opts =
+      if Keyword.has_key?(opts, :model) do
+        opts
+      else
+        case OpenPrawn.Config.get("llm.defaultModel") do
+          nil -> opts
+          "" -> opts
+          model -> Keyword.put(opts, :model, model)
+        end
+      end
+
     model = Keyword.get(opts, :model, "")
 
     provider_mod =
