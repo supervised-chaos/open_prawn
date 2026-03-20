@@ -7,7 +7,7 @@ defmodule OpenPrawn.ClawHub do
   require Logger
 
   @base_url "https://clawhub.ai/api"
-  @managed_dir Path.expand("~/.openclaw/skills")
+  @managed_dir Path.expand("~/.open_prawn/skills")
 
   @doc "Search for skills by query (vector search)."
   def search(query) do

@@ -1,8 +1,8 @@
-# CLAUDE.md — OpenPrawn (OpenClaw Elixir Rewrite)
+# CLAUDE.md — OpenPrawn
 
 ## Project Overview
 
-OpenPrawn is an Elixir/OTP rewrite of [OpenClaw](https://github.com/openclaw/openclaw) — a personal AI assistant gateway. It leverages OTP supervision trees, process isolation, and message passing for a robust multi-provider LLM gateway with native chat adapters for all major channels.
+OpenPrawn is an Elixir/OTP personal AI assistant gateway. It leverages OTP supervision trees, process isolation, and message passing for a robust multi-provider LLM gateway with native chat adapters for all major channels.
 
 **Implementation plan:** `ai_vault/2026-03-19-openclaw-elixir-implementation-plan.md`
 
@@ -12,7 +12,7 @@ OpenPrawn is an Elixir/OTP rewrite of [OpenClaw](https://github.com/openclaw/ope
 |-------|-------------|--------|
 | Phase 1 | Project Scaffold & Core OTP Skeleton | Done |
 | Phase 2 | LLM Provider Layer (Multi-Provider) | Done |
-| Phase 3 | Skill System (OpenClaw Compatible) | Done |
+| Phase 3 | Skill System | Done |
 | Phase 4 | Session & Agent Runtime | Done |
 | Phase 5a | WebChat Adapter (LiveView) | Done |
 | Phase 5b | LINE + Telegram Adapters | Done |
@@ -21,8 +21,6 @@ OpenPrawn is an Elixir/OTP rewrite of [OpenClaw](https://github.com/openclaw/ope
 | Phase 6 | Device Nodes | Done |
 | Phase 7 | CLI | Done |
 | Phase 8 | Security & Pairing | Done |
-
-> **Update this table** as each phase completes. Move the `← CURRENT` marker to the active phase.
 
 ## Common Commands
 
@@ -36,11 +34,13 @@ mix test --failed      # Re-run previously failed tests
 mix precommit          # Pre-commit checks (compile, format, deps, tests)
 mix format             # Format code
 mix ecto.reset         # Reset database
+mix open_prawn status  # Gateway status
+mix open_prawn skill list  # List loaded skills
 ```
 
 ## Architecture
 
-The app module is `OpenPrawn` (web: `OpenPrawnWeb`). The target supervision tree:
+The app module is `OpenPrawn` (web: `OpenPrawnWeb`). The supervision tree:
 
 ```
 OpenPrawn.Application
@@ -52,16 +52,24 @@ OpenPrawn.Application
 ├── OpenPrawn.NodeSupervisor        (DynamicSupervisor — device nodes)
 ├── OpenPrawn.ToolRouter            (GenServer — dispatches tool calls)
 ├── OpenPrawn.SkillRegistry         (GenServer — loaded skills index)
-└── OpenPrawn.LLM.PoolSupervisor   (DynamicSupervisor — provider connections)
+├── OpenPrawn.LLM.PoolSupervisor   (DynamicSupervisor — provider connections)
+├── OpenPrawn.Security.Pairing      (GenServer — DM sender pairing)
+└── Task.Supervisor                 (OpenPrawn.TaskSupervisor)
 ```
+
+## Config
+
+Config file: `~/.open_prawn/open_prawn.json`
+Skills dir: `~/.open_prawn/skills/`
+Paired senders: `~/.open_prawn/paired.json`
 
 ## Key Design Decisions
 
-1. **Compatible consumer** of OpenClaw ecosystem — reads `SKILL.md` bundles, installs from ClawHub, same loading precedence and gating logic
+1. **Compatible consumer** of ClawHub ecosystem — reads `SKILL.md` bundles, installs from ClawHub, same loading precedence and gating logic
 2. **All native Elixir adapters** — no JS bridge processes; WhatsApp uses official Cloud API
 3. **Multi-provider LLM** from day one via `Provider` behaviour
 4. **HTTP client:** Always use `Req` (already included). Never HTTPoison/Tesla/httpc
-5. **Phase-by-phase implementation** — each phase is a self-contained unit of work. Refer to the implementation plan for detailed specs per phase
+5. **SKILL.md metadata** uses `open_prawn` namespace (e.g. `open_prawn.requires`, `open_prawn.userInvocable`)
 
 ## Key Dependencies
 
@@ -71,10 +79,4 @@ OpenPrawn.Application
 | `ecto_sqlite3` | SQLite persistence |
 | `req` | HTTP client for all APIs |
 | `jason` | JSON encoding/decoding |
-| `yaml_elixir` | SKILL.md frontmatter parsing (add in Phase 3) |
-| `mint_web_socket` / `fresh` | WebSocket clients for Slack/Discord (add in Phase 5c) |
-| `file_system` | Watching skill/config dirs for changes (add in Phase 1) |
-
-## Naming Convention
-
-The implementation plan uses `OpenClaw` as the module prefix. This project uses **`OpenPrawn`** / **`OpenPrawnWeb`** instead. Always translate accordingly when following the plan.
+| `yaml_elixir` | SKILL.md frontmatter parsing |

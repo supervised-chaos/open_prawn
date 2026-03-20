@@ -1,6 +1,6 @@
 defmodule OpenPrawn.Skill.Gate do
   @moduledoc """
-  Evaluates `metadata.openclaw.requires` at load time to gate skills.
+  Evaluates `metadata.open_prawn.requires` at load time to gate skills.
 
   Supported requirements:
   - `bins` — all binaries must be found via `System.find_executable/1`
@@ -14,7 +14,7 @@ defmodule OpenPrawn.Skill.Gate do
 
   @doc "Returns true if the skill's requirements are met."
   def allowed?(%Skill{metadata: metadata}) do
-    requires = get_in(metadata, ["openclaw", "requires"]) || %{}
+    requires = get_in(metadata, ["open_prawn", "requires"]) || %{}
 
     check_bins(requires) and
       check_any_bins(requires) and

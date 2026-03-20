@@ -107,7 +107,7 @@ defmodule OpenPrawn.Security.Pairing do
     |> String.slice(0, 6)
   end
 
-  @paired_file Path.expand("~/.openclaw/paired.json")
+  @paired_file Path.expand("~/.open_prawn/paired.json")
 
   defp load_paired do
     case File.read(@paired_file) do

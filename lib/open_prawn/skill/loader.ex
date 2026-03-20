@@ -4,14 +4,14 @@ defmodule OpenPrawn.Skill.Loader do
 
   Loading precedence (matches upstream):
   1. Workspace skills: `<workspace>/skills/`
-  2. Managed skills: `~/.openclaw/skills/`
+  2. Managed skills: `~/.open_prawn/skills/`
   3. Bundled skills: `priv/skills/`
   4. Extra dirs from `skills.load.extraDirs` config
   """
 
   alias OpenPrawn.Skill
 
-  @managed_dir Path.expand("~/.openclaw/skills")
+  @managed_dir Path.expand("~/.open_prawn/skills")
   @bundled_dir Path.join(:code.priv_dir(:open_prawn) |> to_string(), "skills")
 
   @doc "Load all skills from all directories in precedence order."
@@ -85,12 +85,12 @@ defmodule OpenPrawn.Skill.Loader do
               description: metadata["description"],
               metadata: metadata,
               instructions: String.trim(body),
-              user_invocable: get_in(metadata, ["openclaw", "userInvocable"]) || false,
+              user_invocable: get_in(metadata, ["open_prawn", "userInvocable"]) || false,
               disable_model_invocation:
-                get_in(metadata, ["openclaw", "disableModelInvocation"]) || false,
-              command_dispatch: get_in(metadata, ["openclaw", "commandDispatch"]),
-              command_tool: get_in(metadata, ["openclaw", "commandTool"]),
-              command_arg_mode: get_in(metadata, ["openclaw", "commandArgMode"]),
+                get_in(metadata, ["open_prawn", "disableModelInvocation"]) || false,
+              command_dispatch: get_in(metadata, ["open_prawn", "commandDispatch"]),
+              command_tool: get_in(metadata, ["open_prawn", "commandTool"]),
+              command_arg_mode: get_in(metadata, ["open_prawn", "commandArgMode"]),
               source_path: path
             }
 

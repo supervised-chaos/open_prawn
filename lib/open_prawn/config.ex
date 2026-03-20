@@ -1,6 +1,6 @@
 defmodule OpenPrawn.Config do
   @moduledoc """
-  Loads and watches `~/.openclaw/openclaw.json` for runtime configuration.
+  Loads and watches `~/.open_prawn/open_prawn.json` for runtime configuration.
   Falls back to Elixir-native config in `config/runtime.exs`.
   """
 
@@ -8,8 +8,8 @@ defmodule OpenPrawn.Config do
 
   require Logger
 
-  @config_dir Path.expand("~/.openclaw")
-  @config_file Path.join(@config_dir, "openclaw.json")
+  @config_dir Path.expand("~/.open_prawn")
+  @config_file Path.join(@config_dir, "open_prawn.json")
 
   # Client API
 
@@ -63,7 +63,7 @@ defmodule OpenPrawn.Config do
       {:ok, content} ->
         case Jason.decode(content) do
           {:ok, config} ->
-            Logger.info("Loaded OpenClaw config from #{@config_file}")
+            Logger.info("Loaded OpenPrawn config from #{@config_file}")
             config
 
           {:error, reason} ->

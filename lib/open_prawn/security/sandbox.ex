@@ -46,7 +46,7 @@ defmodule OpenPrawn.Security.Sandbox do
   """
   def execute_skill(skill, fun) do
     timeout =
-      get_in(skill.metadata, ["openclaw", "timeout"]) ||
+      get_in(skill.metadata, ["open_prawn", "timeout"]) ||
         @default_timeout
 
     execute(fun, timeout: timeout)

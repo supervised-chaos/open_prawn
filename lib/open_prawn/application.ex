@@ -18,7 +18,7 @@ defmodule OpenPrawn.Application do
       # Process registry for naming session/adapter/node processes
       {Registry, keys: :unique, name: OpenPrawn.Registry},
 
-      # Config loader (reads ~/.openclaw/openclaw.json)
+      # Config loader (reads ~/.open_prawn/open_prawn.json)
       {OpenPrawn.Config, []},
 
       # Core supervisors

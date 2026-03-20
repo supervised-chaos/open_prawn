@@ -1,20 +1,20 @@
-defmodule Mix.Tasks.Openclaw do
+defmodule Mix.Tasks.OpenPrawn do
   @moduledoc """
   OpenPrawn CLI entry point.
 
   ## Usage
 
-      mix openclaw start          # Start the gateway server
-      mix openclaw stop           # Stop the gateway server
-      mix openclaw status         # Show gateway status
+      mix open_prawn start          # Start the gateway server
+      mix open_prawn stop           # Stop the gateway server
+      mix open_prawn status         # Show gateway status
 
-      mix openclaw skill list     # List installed skills
-      mix openclaw skill install <slug>   # Install a skill from ClawHub
-      mix openclaw skill update --all     # Update all managed skills
-      mix openclaw skill search <query>   # Search ClawHub for skills
+      mix open_prawn skill list     # List installed skills
+      mix open_prawn skill install <slug>   # Install a skill from ClawHub
+      mix open_prawn skill update --all     # Update all managed skills
+      mix open_prawn skill search <query>   # Search ClawHub for skills
 
-      mix openclaw msg <channel> <text>   # Send a message to a channel
-      mix openclaw config                 # Show current config
+      mix open_prawn msg <channel> <text>   # Send a message to a channel
+      mix open_prawn config                 # Show current config
   """
 
   use Mix.Task
@@ -36,7 +36,6 @@ defmodule Mix.Tasks.Openclaw do
 
   defp start_server do
     Mix.shell().info("Starting OpenPrawn gateway...")
-    # This effectively runs `mix phx.server`
     Application.put_env(:open_prawn, OpenPrawnWeb.Endpoint, server: true)
     Mix.Task.run("phx.server")
   end
@@ -134,10 +133,10 @@ defmodule Mix.Tasks.Openclaw do
   defp handle_skill(_) do
     Mix.shell().info("""
     Usage:
-      mix openclaw skill list
-      mix openclaw skill install <slug>
-      mix openclaw skill update --all
-      mix openclaw skill search <query>
+      mix open_prawn skill list
+      mix open_prawn skill install <slug>
+      mix open_prawn skill update --all
+      mix open_prawn skill search <query>
     """)
   end
 
@@ -161,7 +160,7 @@ defmodule Mix.Tasks.Openclaw do
   end
 
   defp handle_msg(_) do
-    Mix.shell().info("Usage: mix openclaw msg <channel> <text>")
+    Mix.shell().info("Usage: mix open_prawn msg <channel> <text>")
   end
 
   defp show_config do
@@ -169,7 +168,7 @@ defmodule Mix.Tasks.Openclaw do
     config = OpenPrawn.Config.all()
 
     if config == %{} do
-      Mix.shell().info("No config loaded (no ~/.openclaw/openclaw.json found)")
+      Mix.shell().info("No config loaded (no ~/.open_prawn/open_prawn.json found)")
     else
       Mix.shell().info(Jason.encode!(config, pretty: true))
     end
