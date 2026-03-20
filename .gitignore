@@ -39,3 +39,7 @@ npm-debug.log
 *.db
 *.db-*
 
+.claude
+
+# OpenPrawn config (contains API keys)
+open_prawn.json
